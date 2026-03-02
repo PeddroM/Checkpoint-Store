@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rye&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Stardos+Stencil:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+}
+
+body{
+    display: grid;
+    gap: 10px;
+    grid-template-areas: "header"
+    "aside"
+    "main"
+    "pagination"
+    "footer";
+    font-family: "Merriweather";
+}
+
+header{
+    grid-area: header;
+}
+
+.navbar{
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.nav-logo a{
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-decoration: none;
+    color: #333;
+    font-family: "DM Sans", serif;
+    letter-spacing: 1px;
+}
+
+.nav-logo span{
+    font-family: "Rye", serif;
+    color: #e63946;
+    font-size: 1.4rem;
+}
+
+.nav-links{
+    display: none;
+}
+
+.hamburger-icon a{
+    font-size: 1.5rem;
+    color: #e63946;
+    cursor: pointer;
+}
+
+aside{
+    grid-area: aside;
+}
+
+.search-filters{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+label{
+    font-family: "Rye", serif;
+    font-size: 1.5rem;
+    padding: 10px;
+}
+
+.select-container{
+    position:relative;
+    width: 80%;
+    display: flex;
+    align-items: center;
+}
+
+select{
+    font-size: 1rem;
+    width: 100%;
+    border-radius: 40px;
+    padding: 10px 40px 10px 20px;
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+.select-container i {
+    position: absolute;
+    right: 20px;
+    color: #e63946;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+}
+
+select:focus + i {
+    transform: rotate(180deg);
+}
+
+
+main{
+    grid-area: main;
+}
+
+.cards{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.game-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.game-card img {
+    width: 100%;
+    height: 300px;
+}
+
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-content h3{
+    color: #333;
+    font-family: "Merriweather";
+    font-size: 1.4rem;
+}
+
+.card-content p{
+    font-family: "Merriweather";
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.card-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.card-price{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.buy-btn{
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: "Merriweather", sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.buy-btn:hover{
+    background-color: #b91c1c;
+}
+
+.game-card:nth-child(n+2){
+    display: none;
+}
+
+.pagination{
+    grid-area: pagination;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+    padding-bottom: 20px;
+}
+
+.pagination a{
+    text-decoration: none;
+    color: #2b5d95;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+
+.pagination a.active{
+    background-color: #f8f9fa;
+    color: #2b5d95;
+    border-color: #ddd;
+    pointer-events: none;
+}
+
+.pagination a:hover{
+    background-color: #e63946;
+    color: white;
+    border-color: #e63946;
+}
+
+
+
+footer{
+    grid-area: footer;
+    background-color: #1a1a1a;
+    width: 100%;
+}
+
+.footer-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: white;
+    padding: 20px 0;
+}
+
+.social-icons{
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a{
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover{
+    color: #e63946;
+}
+
+footer p{
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+}
+
+@media (width >= 576px) {
+    body {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas: 
+            "header aside"
+            "header main"
+            "header pagination"
+            "footer footer";
+            min-height: 100vh;
+    }
+
+    .header-section{
+        grid-area: header;
+    }
+
+    
+    .navbar{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: none;
+    }
+
+    .nav-links{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-links a{
+        margin-top: 20px;
+        text-decoration: none;
+        color: #333;
+        transition: 0.3s ease;
+    }
+
+    .nav-links a:hover{
+        color: #e63946;
+        transform: translateY(-3px);
+    }
+
+    .hamburger-icon{
+        display: none;
+    }
+
+    aside{
+        grid-area: aside;
+    }
+    
+    .sidebar-section{
+        align-items: center;
+        padding-top: 5px;
+    }
+
+    .search-filters{
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    main{
+        grid-area: main;
+    }
+
+    .game-card:nth-child(n+2) {
+        display: flex;
+    }
+
+    .cards{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 25px;
+        padding: 30px;
+    }
+
+   
+    .game-card{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: 0.3s ease;
+    }
+
+    .game-card:hover{
+        transform: translateY(-5px);
+    }
+
+    .game-card img{
+        width: 100%;
+        height: 200px;
+    }
+
+
+    .pagination{
+        grid-area: pagination;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    footer{
+        grid-area: footer;
+    }
+
+}
+
+
+
